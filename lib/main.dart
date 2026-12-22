@@ -1,7 +1,22 @@
-import 'package:api_calling/screens/profile_screen.dart';
-import 'package:api_calling/screens/users_screen.dart';
 import 'package:flutter/material.dart';
 
-void main() {
-  runApp(MaterialApp(debugShowCheckedModeBanner: false, home: ProfileScreen()));
+import 'services/auth_service.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // TEMPORARY TEST: remove after checking the console
+  try {
+    final result = await AuthService().login('emilys', 'emilyspass');
+    debugPrint('LOGIN OK: ${result.username}, ${result.email}');
+  } catch (e) {
+    debugPrint('LOGIN FAILED: $e');
+  }
+
+  runApp(
+    const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(body: Center(child: Text('Check the console'))),
+    ),
+  );
 }
